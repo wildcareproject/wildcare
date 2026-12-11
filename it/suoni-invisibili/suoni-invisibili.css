@@ -1,0 +1,113 @@
+/* La fabbrica dei suoni invisibili — wildcareproject.org/it/suoni-invisibili/ */
+/* Barlow and Nunito Sans: SIL Open Font License 1.1. Fallbacks for DIN and Avenir Next,
+   so Android shows the same shapes as an iPhone. Licences in fonts/. */
+@font-face{font-family:"BarlowFSI";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"BarlowFSI";font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"NunitoFSI";font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
+@property --ph{syntax:"<length>";inherits:false;initial-value:0px}
+
+:root{
+  --din:"DIN Alternate","DIN Next LT Pro","D-DIN","BarlowFSI","Helvetica Neue",Arial,sans-serif;
+  --body:"Avenir Next","Avenir","NunitoFSI","Helvetica Neue",Arial,sans-serif;
+  /* the ground: a sky at dusk on a far planet, pale at the top, burning at the horizon */
+  --sky:#ffc58a; --orange:#ff8c3a; --deep:#f2661a;
+  /* ink is 5.8:1 against the deepest orange, 8:1 against the middle */
+  --ink:#2a1205; --ink-2:#4a1c05;
+  /* the sun (the button at rest) and the eclipse (the button recording) */
+  --sun:#fff6e6; --sun-2:#ffd8a3; --eclipse:#1d0a03; --ember:#ffb46b;
+  --line:rgba(42,18,5,.28);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--orange)}
+/* the echo rings reach past the screen edge: clip them, never scroll sideways */
+html,body{overflow-x:hidden}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);
+  font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* ---- ground: sky, horizon glow, grain ---- */
+.ground{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky) 0%,#ffab5e 34%,var(--orange) 62%,var(--deep) 100%)}
+.ground::before{content:"";position:absolute;inset:-25%;
+  background:radial-gradient(ellipse 60% 30% at 50% 100%,rgba(255,236,200,.45),transparent 70%),
+             radial-gradient(ellipse 40% 25% at 12% 18%,rgba(255,250,235,.35),transparent 70%);
+  animation:breathe 16s ease-in-out infinite alternate}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.10;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .2  0 0 0 0 .05  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes breathe{from{opacity:.7;transform:translateY(1.5%)}to{opacity:1;transform:translateY(-1%)}}
+
+/* ---- page ---- */
+main{overflow:hidden;max-width:30rem;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(30px + env(safe-area-inset-top)) 22px calc(48px + env(safe-area-inset-bottom))}
+.kicker{font:700 .74rem/1 var(--din);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .9rem}
+h1{font:700 clamp(2.05rem,8.6vw,3.1rem)/1.02 var(--din);letter-spacing:-.005em;margin:0 0 1.1rem;color:var(--ink)}
+.lede{margin:0 0 1.5rem;max-width:23rem;font-size:1.02rem;line-height:1.6}
+.lede q{quotes:none}
+.ask{margin:0 0 1.9rem;max-width:21rem;font:600 1rem/1.4 var(--din);letter-spacing:.01em}
+
+@supports (overflow:clip){main{overflow:clip}}
+/* ---- the round button: a pale sun at rest, an eclipse while recording ---- */
+.stage{position:relative;display:grid;place-items:center;width:min(74vw,17.5rem);aspect-ratio:1}
+/* echoes spreading out of the button, like rings from a far signal */
+.stage::before{content:"";position:absolute;inset:-48%;border-radius:50%;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 50%,transparent 0,transparent var(--ph),
+    rgba(42,18,5,.16) var(--ph),rgba(42,18,5,.16) calc(var(--ph) + 1px),transparent calc(var(--ph) + 1px),transparent 34px);
+  -webkit-mask-image:radial-gradient(circle,transparent 33%,#000 36%,rgba(0,0,0,.45) 55%,transparent 70%);
+          mask-image:radial-gradient(circle,transparent 33%,#000 36%,rgba(0,0,0,.45) 55%,transparent 70%);
+  animation:spread 7s linear infinite}
+.stage.on::before{animation-duration:2.4s}
+@keyframes spread{from{--ph:0px}to{--ph:33px}}
+.recbtn{position:relative;width:100%;height:100%;border-radius:50%;border:0;cursor:pointer;
+  background:radial-gradient(circle at 50% 38%,#fffdf8 0,var(--sun) 30%,#ffe7c4 62%,var(--sun-2) 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 0 70px rgba(255,244,222,.75),0 0 0 12px rgba(255,246,230,.16);
+  color:var(--ink);font:700 clamp(1.2rem,5.4vw,1.5rem)/1.15 var(--din);letter-spacing:.02em;text-transform:lowercase;
+  display:grid;place-items:center;transition:transform .15s,background .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.recbtn:active{transform:scale(.98)}
+.recbtn .halo{position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(42,18,5,.5);pointer-events:none;
+  transform:scale(calc(1 + var(--lvl,0)*.22));opacity:calc(.12 + var(--lvl,0));transition:transform .06s linear,opacity .06s}
+.recbtn.on{background:radial-gradient(circle at 50% 42%,#3a1606 0,var(--eclipse) 72%);color:var(--ember);
+  box-shadow:0 0 0 2px var(--ember) inset,0 0 0 9px rgba(255,246,230,.55),0 0 80px rgba(255,236,200,.9)}
+.recbtn.on .halo{border-color:rgba(255,246,230,.85)}
+.recbtn .lbl{display:block}
+.recbtn .t{display:block;font-size:1.9em;letter-spacing:-.02em;margin-top:.12em}
+.recbtn[disabled]{cursor:wait;opacity:.75}
+
+/* ---- listening back and sending ---- */
+.take{margin-top:1.7rem;width:100%;max-width:19rem}
+.take audio{width:100%;height:38px}
+.redo{all:unset;cursor:pointer;color:var(--ink-2);font-size:.88rem;text-decoration:underline;text-underline-offset:3px;margin-top:.55rem;display:inline-block}
+.sendbtn{margin-top:1.3rem;width:4.6rem;height:4.6rem;border-radius:50%;border:1.5px solid var(--ink);
+  background:var(--ink);color:var(--sun);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s;
+  -webkit-tap-highlight-color:transparent}
+.sendbtn svg{width:1.95rem;height:1.95rem;transform:translateX(-1px)}
+.sendbtn:active:not(:disabled){transform:scale(.96)}
+.sendbtn:disabled{background:transparent;border-color:var(--line);color:rgba(42,18,5,.35);cursor:not-allowed}
+.sendlbl{font:700 .76rem/1 var(--din);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:.55rem}
+.status{margin:1rem 0 0;min-height:1.5em;max-width:21rem;font-size:.98rem;font-weight:600}
+.status.ok{color:var(--ink)} .status.err{color:#6e1602} .status.work{color:var(--ink-2);font-weight:400}
+.bar{height:3px;width:100%;max-width:14rem;background:rgba(42,18,5,.15);margin-top:.7rem}
+.bar>i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+
+.pick{margin-top:1.6rem;font-size:.9rem;color:var(--ink-2)}
+.pick label{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.note{margin:2.2rem 0 0;padding-top:1rem;border-top:1px solid var(--line);max-width:23rem;
+  font-size:.86rem;line-height:1.6;color:var(--ink-2);text-align:left}
+.note p{margin:0 0 .5rem}
+
+/* short phones: keep the whole button on the first screen */
+@media (max-height:700px){
+  main{padding-top:calc(20px + env(safe-area-inset-top))}
+  .kicker{margin-bottom:.6rem} h1{font-size:clamp(1.8rem,7.6vw,2.6rem);margin-bottom:.7rem}
+  .lede{font-size:.93rem;line-height:1.5;margin-bottom:1rem} .ask{margin-bottom:1.3rem;font-size:.95rem}
+  .stage{width:min(60vw,14rem)}
+}
+@media (prefers-reduced-motion:reduce){.ground::before,.stage::before{animation:none!important}}
+
+/* ---- WILD:CARE logo and the EU line (same text as every page of the site) ---- */
+.logo{display:block;margin:0 0 1.2rem;line-height:0}
+.logo img{width:54px;height:auto}
+.legal{margin:2rem 0 0;max-width:23rem;font-size:.74rem;line-height:1.5;color:var(--ink-2);text-align:left;opacity:.9}
+.legal p{margin:0 0 .5rem}
+.legal a{color:inherit}

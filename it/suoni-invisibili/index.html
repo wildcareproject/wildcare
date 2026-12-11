@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc58a">
+<title>La fabbrica dei suoni invisibili. WILD:CARE</title>
+<meta name="description" content="Dai voce al tuo suono invisibile: registralo, e diventerà l’eco di un mondo lontano.">
+<link rel="icon" href="../../assets/img/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="suoni-invisibili.css?v=394b32c4">
+<!-- The drop box this page sends to. Not executed: suoni-invisibili.js reads ENDPOINT from here,
+     and the soundscape console reads it here too when it checks the page.
+     Room: get('room') from the address, otherwise this folder's name (suoni-invisibili).
+     Request: POST text/plain, JSON { name, deploy: room, data } -->
+<script type="text/plain" id="dropbox-config">
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyTPlyYUB9et8M0FH_KSoU0UnAr1NPe1NWbmI4WC0Wiiu_sVusUs4uhuVeNZSD2_ZDwLw/exec';
+</script>
+</head>
+<body>
+<div class="ground" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<main>
+  <a class="logo" href="../"><img src="../../assets/img/wildcare-logo.png" alt="WILD:CARE, pagina iniziale" width="54" height="40"></a>
+  <p class="kicker">fase 3 · consegna</p>
+  <h1>La fabbrica dei suoni invisibili</h1>
+  <p class="lede">Esiste un mondo che conosciamo solo dal suo rumore. Nessuno l’ha mai visto: ci arriva a frammenti, dietro le pareti, sotto il ronzio delle cose vicine. Lì un fruscio può essere un vento senz’aria, un ticchettio il passo di chi non ha piedi. Che cosa sentiamo, quando la fonte resta nascosta?</p>
+  <p class="ask">Dai voce al tuo suono: rifallo con la voce o con il corpo, e registralo.</p>
+
+  <div class="stage" id="stage">
+    <button type="button" class="recbtn" id="recbtn" aria-pressed="false"><span class="halo"></span><span class="lbl" id="reclbl">tocca per<br>registrare</span></button>
+  </div>
+
+  <div class="take" id="take" hidden>
+    <audio id="takeaudio" controls preload="metadata"></audio>
+    <button type="button" class="redo" id="redo">cancella e registra di nuovo</button>
+  </div>
+
+  <button type="button" class="sendbtn" id="send" disabled aria-label="invia il suono">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21.5 2.5 2.8 10.2l7.4 2.9 2.9 7.4z"/><path d="m10.2 13.1 5.3-5.3"/></svg>
+  </button>
+  <span class="sendlbl">invia</span>
+  <div class="bar" id="bar" hidden><i></i></div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <p class="pick"><label for="file">Hai già registrato con un’altra app? Scegli il file.</label></p>
+  <input type="file" id="file" accept="audio/*" hidden>
+
+  <div class="note">
+    <p>Insieme ai suoni degli altri, la tua traccia entra in un paesaggio sonoro collettivo: l’eco di un mondo lontano, ancora tutto da scoprire.</p>
+    <p>Ogni suono viene ascoltato prima di arrivare agli altoparlanti: possono passare alcuni minuti. Se nella registrazione ci sono altre persone, chiedi prima a loro.</p>
+  </div>
+
+  <footer class="legal">
+    <p>Cofinanziato dall'Unione europea. Le opinioni espresse appartengono, tuttavia, al solo o ai soli autori e non riflettono necessariamente le opinioni dell'Unione europea o dell'Agenzia Italiana per la Gioventù. Né l'Unione europea né l'autorità che concede il finanziamento possono esserne ritenute responsabili.</p>
+    <p>Erasmus+ KA210-YOU. Convenzione di sovvenzione 2025-2-IT03-KA210-YOU-000375840. <a href="../">wildcareproject.org</a></p>
+  </footer>
+</main>
+<script src="suoni-invisibili.js?v=6e1a75d2"></script>
+</body>
+</html>
